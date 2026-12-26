@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import './App.css';
 import 'devextreme/dist/css/dx.common.css';
-import 'devextreme/dist/css/dx.light.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.css';
 
 import DataGrid, {
   Editing,
