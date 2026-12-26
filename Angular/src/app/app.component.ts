@@ -1,5 +1,6 @@
-import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { DxDataGridComponent, type DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
+import { Component, inject, OnInit } from '@angular/core';
+import { DxDataGridModule } from 'devextreme-angular';
+import type { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
 import type { ValueChangedEvent } from 'devextreme/ui/lookup';
 import type { Customer, Employee } from './types';
 import { AppService } from './app.service';
@@ -8,17 +9,14 @@ import { AppService } from './app.service';
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
+  imports: [DxDataGridModule],
 })
 export class AppComponent implements OnInit {
-  @ViewChild(DxDataGridComponent) dataGrid!: DxDataGridComponent<Employee, number>;
-
   employees: Employee[] = [];
 
   customers: Customer[] = [];
 
-  constructor(private readonly service: AppService) {}
+  private readonly service = inject(AppService);
 
   ngOnInit(): void {
     this.employees = this.service.getEmployees();
