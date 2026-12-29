@@ -2,20 +2,21 @@
   [dataSource]="employees"
   (onEditorPreparing)="onEditorPreparing($event)"
 >
-  <dxo-editing [allowUpdating]="true" [allowAdding]="true"> </dxo-editing>
+  <dxo-data-grid-editing [allowUpdating]="true" [allowAdding]="true">
+  </dxo-data-grid-editing>
 
-  <dxi-column
+  <dxi-data-grid-column
     caption="Name"
     dataField="CustomerID"
     [setCellValue]="setCellValue"
   >
-    <dxo-lookup
+    <dxo-data-grid-lookup
       [dataSource]="customers"
       valueExpr="CustomerID"
       displayExpr="CustomerName"
     >
-    </dxo-lookup>
-  </dxi-column>
-  <dxi-column dataField="Address"></dxi-column>
-  <dxi-column dataField="Phone"></dxi-column>
+    </dxo-data-grid-lookup>
+  </dxi-data-grid-column>
+  <dxi-data-grid-column dataField="Address"></dxi-data-grid-column>
+  <dxi-data-grid-column dataField="Phone"></dxi-data-grid-column>
 </dx-data-grid>
